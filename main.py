@@ -9,7 +9,7 @@ def convert_to_mp4(input_path, output_path):
         output_filename = os.path.splitext(input_filename)[0] + ".mp4"
         output_file_path = os.path.join(output_path, output_filename)
 
-        ffmpeg.input(input_path).output(output_file_path, vcodec="h264", acodec="aac").run()
+        ffmpeg.input(input_path).output(output_file_path, vcodec="copy", acodec="aac").run()
 
         print("Conversion successful. Output file:", output_file_path)
     except Exception as e:
